@@ -1,0 +1,32 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    Construction Company System
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h2>Login</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit" class="btn-add">Login</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Dashboard</h2>
+
+    <div class="dashboard-cards">
+        <div class="card total">Total Projects: {{ total }}</div>
+        <div class="card completed">Completed: {{ completed }}</div>
+        <div class="card ongoing">Ongoing: {{ ongoing }}</div>
+        <div class="card pending">Pending: {{ pending }}</div>
+    </div>
+
+    <h3>Project Overview</h3>
+
+    <table class="dashboard-table">
+        <tr>
+            <th>Status</th>
+            <th>Count</th>
+        </tr>
+        <tr>
+            <td>Completed</td>
+            <td>{{ completed }}</td>
+        </tr>
+        <tr>
+            <td>Ongoing</td>
+            <td>{{ ongoing }}</td>
+        </tr>
+        <tr>
+            <td>Pending</td>
+            <td>{{ pending }}</td>
+        </tr>
+    </table>
+
+    <br>
+
+    <a href="{% url 'project_list' %}" class="btn-add">View All Projects</a>
+</div>
+{% endblock %}

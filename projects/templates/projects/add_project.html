@@ -1,0 +1,33 @@
+{% extends 'projects/base.html' %}
+
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Project</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="navbar">
+    Construction Company System
+</div>
+
+<div class="container">
+    <h1>Add New Project</h1>
+
+    <form method="POST" enctype="multipart/form-data" class="form-card">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-save">Save Project</button>
+    </form>
+
+    <br>
+    <a href="{% url 'project_list' %}" class="btn-back">← Back</a>
+</div>
+
+</body>
+</html>
+{% endblock %}
